@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#251b25">
+  <title>Doce Encanto | Biblioteca de imagens</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Doce Encanto Imagens">
+        <span class="brand-mark">DE</span>
+        <span><strong>Doce Encanto</strong><small>Biblioteca de imagens</small></span>
+      </a>
+      <div class="side-label">BIBLIOTECA</div>
+      <button class="nav-item active" id="navAll" type="button"><span>▦</span> Todas as imagens</button>
+      <button class="nav-item" id="navFolders" type="button"><span>▣</span> Pastas</button>
+      <div class="sidebar-note">
+        <span class="note-icon">✦</span>
+        <strong>Organização segura</strong>
+        <p>Confira onde cada imagem é utilizada antes de excluí-la.</p>
+      </div>
+      <div class="sidebar-footer">ImageKit · Painel privado</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">GERENCIAMENTO DE MÍDIA</p>
+          <h1>Biblioteca de imagens</h1>
+          <p class="subtitle">Visualize, pesquise e gerencie os arquivos do ImageKit.</p>
+        </div>
+        <div class="top-actions">
+          <span class="secure-label"><span class="secure-dot"></span> Área protegida</span>
+          <button class="icon-button hidden" id="logoutButton" type="button" title="Sair">↪</button>
+        </div>
+      </header>
+
+      <section class="login-panel" id="loginPanel">
+        <div class="login-art">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-center">✿</div>
+          <span class="art-tag tag-one">IMAGEKIT</span><span class="art-tag tag-two">DOCE ENCANTO</span>
+        </div>
+        <div class="login-content">
+          <p class="eyebrow">ACESSO RESTRITO</p>
+          <h2>Entre na sua biblioteca</h2>
+          <p class="muted">Digite a senha exclusiva deste painel para continuar.</p>
+          <form id="loginForm">
+            <label for="passwordInput">Senha de acesso</label>
+            <div class="password-wrap">
+              <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+              <button id="togglePassword" type="button" aria-label="Mostrar senha">◉</button>
+            </div>
+            <button class="primary-button full" id="loginButton" type="submit">Entrar na biblioteca <span>→</span></button>
+            <p class="form-message" id="loginMessage" role="alert"></p>
+          </form>
+          <p class="security-foot">A autenticação é validada pelo servidor. Sua chave privada do ImageKit não fica neste site.</p>
+        </div>
+      </section>
+
+      <section class="library hidden" id="libraryPanel">
+        <div class="stats-row">
+          <div class="stat-card"><span class="stat-icon">▧</span><div><strong id="totalCount">—</strong><small>Arquivos carregados</small></div></div>
+          <div class="stat-card"><span class="stat-icon">▣</span><div><strong id="folderCount">—</strong><small>Pastas disponíveis</small></div></div>
+          <div class="stat-card"><span class="stat-icon">◈</span><div><strong>ImageKit</strong><small>Biblioteca conectada</small></div></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Pesquisar por nome ou arquivo..."></div>
+          <select id="folderSelect" aria-label="Filtrar por pasta"><option value="">Todas as pastas</option></select>
+          <button class="secondary-button" id="refreshButton" type="button">↻ Atualizar</button>
+        </div>
+        <div class="results-heading"><div><h2 id="sectionTitle">Todas as imagens</h2><p id="resultsInfo">Carregando biblioteca...</p></div><span class="source-pill">IMAGEKIT</span></div>
+        <div class="error-banner hidden" id="libraryError" role="alert"></div>
+        <div class="loading-state" id="loadingState"><div class="spinner"></div><p>Carregando imagens...</p></div>
+        <div class="image-grid" id="imageGrid"></div>
+        <div class="empty-state hidden" id="emptyState"><span>▧</span><strong>Nenhuma imagem encontrada</strong><p>Experimente alterar a pesquisa ou selecionar outra pasta.</p></div>
+        <div class="pagination"><button class="secondary-button" id="loadMoreButton" type="button">Carregar mais imagens</button></div>
+      </section>
+      <footer class="page-footer">Doce Encanto <span>•</span> Gerenciador privado de imagens</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+    <div class="modal">
+      <div class="danger-symbol">!</div>
+      <p class="eyebrow">EXCLUSÃO PERMANENTE</p>
+      <h2 id="deleteTitle">Excluir esta imagem?</h2>
+      <p class="muted">O arquivo será removido definitivamente do ImageKit. Esta ação não poderá ser desfeita.</p>
+      <div class="delete-preview"><img id="deletePreview" alt=""><div><strong id="deleteName"></strong><small id="deleteId"></small></div></div>
+      <div class="warning-box">Atenção: se esta imagem estiver sendo usada em um produto, ingrediente ou página, o conteúdo poderá ficar sem imagem. Confira antes de continuar.</div>
+      <div class="modal-actions"><button class="secondary-button" id="cancelDelete" type="button">Cancelar</button><button class="danger-button" id="confirmDelete" type="button">Excluir definitivamente</button></div>
+      <p class="form-message" id="deleteMessage" role="alert"></p>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
